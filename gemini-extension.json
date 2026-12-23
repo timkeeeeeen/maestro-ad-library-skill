@@ -1,0 +1,27 @@
+{
+  "name": "maestro-ad-library",
+  "version": "1.0.0",
+  "description": "Search public B2B ads, compare offers, and check citations against the original results.",
+  "mcpServers": {
+    "maestro-ad-library": {
+      "httpUrl": "https://library.maestrogtm.com/mcp",
+      "includeTools": [
+        "search_ads",
+        "get_ad",
+        "view_creative",
+        "find_inspiration",
+        "find_examples",
+        "aggregate_ads",
+        "research_brand",
+        "get_brand_brief",
+        "similar_brands",
+        "compare_brands",
+        "whats_new",
+        "search_transcripts",
+        "list_landing_pages",
+        "get_landing_page",
+        "remix_ad"
+      ]
+    }
+  }
+}

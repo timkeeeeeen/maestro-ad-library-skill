@@ -2,7 +2,21 @@
 
 Ask your agent to find real B2B ads, compare the offers, and show where each example came from. The skill tells it when to look at the creative, how to cite the original ad, and what it can infer from public data.
 
-## Connect and install
+## Install in Gemini CLI
+
+The extension includes the skill and a connection to the public Ad Library. Check your existing skills and servers first to avoid installing a second copy.
+
+```sh
+gemini extensions install https://github.com/timkeeeeeen/maestro-ad-library-skill
+gemini mcp list
+gemini skills list
+```
+
+Review the installation prompt. Look for `maestro-ad-library` in both lists. The server should show as connected and the skill as enabled. Public searches send your query to Maestro. Keep client files and private customer data out of searches. This setup uses no API key and excludes private boards and brand tracking.
+
+To remove the extension, run `gemini extensions uninstall maestro-ad-library`.
+
+## Connect and install in other agents
 
 1. [Connect the Maestro Ad Library](https://maestrogtm.com/b2b-ad-library/connect/) to your agent over MCP. Public searches work without a key.
 2. Review [the skill](skills/maestro-ad-library/SKILL.md). If you already have a skill named `maestro-ad-library`, compare the files before replacing it.
@@ -21,6 +35,8 @@ Check that each link leads to the ad you meant to cite. Two ads can have the sam
 ## Check a brief
 
 Try the [local citation checker](https://timkeeeeeen.github.io/maestro-ad-library-skill/) or run it with Node.js 20 or later from a copy of this repository.
+
+The browser sample pairs a [LinkedIn marketing plan template](https://maestrogtm.com/b2b-ad-library/ad/1173696633) with a [Meta course ad](https://maestrogtm.com/b2b-ad-library/ad/meta-1747947405706920). Both come from HubSpot. The second citation repeats the first ad’s URL. Copy the Meta URL from the original results into line two and run the check again. Both lines should match.
 
 Save the original search results as `results.json`. Keep IDs in quotes to preserve all the digits.
 

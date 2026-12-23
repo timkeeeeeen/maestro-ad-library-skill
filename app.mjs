@@ -22,4 +22,19 @@ el('form').onsubmit = e=>{e.preventDefault();report()}
 el('form').oninput = ()=>{out.textContent='Check citations to refresh the results.';out.className=''}
 el('#clear').onclick = ()=>{src.value = refs.value = '';out.textContent = 'Paste your results and citations.';out.className='';src.focus()}
 el('#demo').onclick = demo
+const fix = el('#fix')
+function updateSampleButton() {
+  fix.disabled = src.value !== original[0] || refs.value !== original[1]
+}
+fix.onclick = () => {
+  updateSampleButton()
+  if (fix.disabled) return
+  refs.value = JSON.parse(src.value).map(row => row.id+' '+row.source_url).join('\n')
+  report()
+  updateSampleButton()
+}
+
 demo()
+const original = [src.value,refs.value]
+el('form').addEventListener('input',updateSampleButton)
+for (const button of [el('#clear'),el('#demo')]) button.addEventListener('click',updateSampleButton)
