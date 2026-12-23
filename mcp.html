@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://bestmcpservers.ai/badges/listed-light.svg; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Search the Maestro Ad Library in Gemini CLI with MCP</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f3eb;color:#162c29;font:17px/1.55 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}main{margin:auto;max-width:800px;padding:28px 6% 48px;box-sizing:content-box}a{color:#155e53;text-underline-offset:4px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #abbeb5;padding-bottom:16px}strong{font-size:24px;letter-spacing:-1px}h1{font-size:clamp(31px,5vw,54px);line-height:1.1;letter-spacing:-.04em;margin-bottom:15px}h2{font-size:23px;letter-spacing:-.02em;margin-top:35px}code,pre{font:15px/1.65 ui-monospace,monospace}pre,blockquote{padding:18px;margin:18px 0;white-space:pre-wrap;background:#fff;border-radius:8px}blockquote{background:#dfeadf;border-left:5px solid #125347}footer{margin-top:38px;border-top:1px solid #abbeb5;padding-top:12px;font-size:14px}img{display:block;max-width:100%;height:auto}
+</style>
+<main>
+<header><strong>Maestro</strong><a href="./">Ad citation checker</a></header>
+<h1>Search B2B ads in Gemini CLI</h1>
+<p>Connect Gemini CLI to the Maestro Ad Library over MCP. Try a public search, open the original ads and check that each citation matches the right offer.</p>
+<h2>1. Connect the extension</h2>
+<p>Run <code>gemini extensions list</code> first. If you already have the Maestro extension, skip the install command. Review the requested permissions before you accept.</p>
+<pre>gemini extensions install https://github.com/timkeeeeeen/maestro-ad-library-skill
+gemini mcp list
+gemini skills list</pre>
+<p>Look for a connected server and an enabled skill named <code>maestro-ad-library</code>. The extension uses <code>https://library.maestrogtm.com/mcp</code> over Streamable HTTP. It exposes 15 public research tools. You can search without a key. Keep private information out of queries because they go to Maestro.</p>
+<p>Using Claude, ChatGPT or Cursor? Follow the <a href="https://maestrogtm.com/b2b-ad-library/connect/">MCP setup guide for other clients</a>.</p>
+<h2>2. Ask for three ads</h2>
+<blockquote>Use search_ads to find three LinkedIn ads from HubSpot. For each one, show me the ad ID, the original source URL and the offer. If you can’t tell what the offer is, say so.</blockquote>
+<p>Use <code>get_ad</code> to inspect one result. If the offer appears in the image, use <code>view_creative</code> to read it. A long run alone tells you little about the sales an ad produced.</p>
+<h2>3. Check the citations</h2>
+<p>Copy the <code>items</code> array from the search results into the <a href="./">citation checker</a>. In the other box, paste the ID and original URL for each citation, one pair per line. If an ID points to the wrong ad, correct the URL in your brief. Then open the ad and check the offer yourself.</p>
+<p>To remove the extension, run <code>gemini extensions uninstall maestro-ad-library</code>.</p>
+<footer><p>Directory review is pending. BestMCPServers provides this badge for applicants requesting verification.</p>
+<a href="https://bestmcpservers.ai" rel="noopener">
+  <img src="https://bestmcpservers.ai/badges/listed-light.svg" alt="Listed on BestMCPServers.ai" width="220" height="48" />
+</a></footer>
+</main>
+</html>
