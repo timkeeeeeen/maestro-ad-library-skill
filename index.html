@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Ad citation checker • Maestro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3eb;color:#162c29;font:17px/1.5 system-ui,sans-serif}main{margin:auto;max-width:1080px;padding:30px 5%}header,footer,.tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #b4bfb4;padding-bottom:18px}strong{letter-spacing:-1px;font-size:24px}h1{margin:38px 0 14px;font-size:clamp(36px,5vw,66px);letter-spacing:-.05em;line-height:1.05}p{max-width:63ch;margin:10px 0 22px}a{color:#155e53;text-underline-offset:4px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:20px}label{font-weight:700;display:grid;min-width:0;gap:8px}span,footer{font-size:14px;font-weight:400}textarea{font:14px/1.55 ui-monospace,monospace;background:white;border:1px solid #9bafa1;border-radius:8px;resize:vertical;height:220px;padding:14px;width:100%;min-width:0;color:inherit}button{border:0;border-radius:8px;background:#dce5db;padding:12px 18px;font:inherit;font-weight:600;color:inherit;cursor:pointer}button:first-child{color:white;background:#125347}button:hover{box-shadow:0 0 0 2px #5c948c}.tools{grid-column:1/-1;gap:10px}output{display:block;margin:20px 0;padding:20px;background:#e1e9dc;border-left:5px solid #125347;white-space:pre-wrap;overflow-wrap:anywhere}output.review{background:#fbebd3;border-color:#aa5a03}footer{border-top:1px solid #b4bfb4;padding-top:15px} @media(max-width:500px){main{padding:20px}textarea{height:168px}button{font-size:15px;padding:12px}h1{margin-top:22px}}
+</style>
+</head>
+<body><main>
+<header><strong>Maestro</strong><a href="https://maestrogtm.com/b2b-ad-library/connect/">Connect the Ad Library</a></header>
+<h1>Did you cite the right ad?</h1>
+<p>Compare your brief with the original search results. The sample has two ads from HubSpot. One citation points to the wrong ad.</p>
+<form>
+<label>1. Original search results<span>Paste the items array with IDs and source URLs.</span><textarea id="src" autocomplete="off" spellcheck="false"></textarea></label>
+<label>2. Citations from the brief<span>One ad ID, a space, and the URL on each line.</span><textarea id="refs" autocomplete="off" spellcheck="false"></textarea></label>
+<div class="tools"><button type="submit">Check citations</button><button id="demo" type="button">Use sample</button><button id="clear" type="button">Clear</button></div>
+</form>
+<output aria-live="polite">Loading sample…</output>
+<p>The check runs in this tab. It compares IDs and URLs without opening the links. You still need to read the ad to check a claim.</p>
+<footer><a href="https://github.com/timkeeeeeen/maestro-ad-library-skill">Install the skill</a><a href="https://github.com/timkeeeeeen/maestro-ad-library-skill/discussions">Ask about a source format</a></footer>
+</main><script type="module" src="./app.mjs"></script></body></html>
